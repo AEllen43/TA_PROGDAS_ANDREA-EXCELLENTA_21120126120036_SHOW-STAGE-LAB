@@ -75,7 +75,7 @@ class ShowStageLab:
 
     def _gui(self):
         top = ttk.Frame(self.root); top.pack(fill="x", padx=12, pady=6)
-        ttk.Label(top, text="SHOWSTAGE LAB", style="Header.TLabel").pack(side="left")
+        ttk.Label(top, text="SHOW STAGE LAB", style="Header.TLabel").pack(side="left")
         for lbl, fn in [("Simpan", self.simpan_json), ("Buka", self.muat_json), ("Redo ↷", lambda: self._hist(True)), ("↶ Undo", lambda: self._hist(False))]:
             ttk.Button(top, text=lbl, command=fn).pack(side="right", padx=2)
 
