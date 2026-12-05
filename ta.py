@@ -1,5 +1,4 @@
 from collections import deque
-from PIL import ImageGrab
 from copy import deepcopy
 import json, math, os
 import tkinter as tk
@@ -251,7 +250,7 @@ class ShowStageLab:
         top.pack(fill="x", padx=12, pady=6)
         ttk.Label(top, text="SHOW STAGE LAB", style="Header.TLabel").pack(side="left")
         for lbl, fn in [
-            ("Simpan", self.simpan_png),
+            ("Simpan", self.simpan_json),
             ("Buka", self.muat_json),
             ("Redo ↷", lambda: self._hist(True)),
             ("↶ Undo", lambda: self._hist(False)),
@@ -749,20 +748,6 @@ class ShowStageLab:
                 for i, l in enumerate(self.layers)
             )
         )
-
-    def simpan_png(self):
-        p = filedialog.asksaveasfilename(
-            defaultextension=".png",
-            initialfile="stage_show_lab.png",
-            filetypes=[("PNG Image", "*.png")],
-        )
-        if not p:
-            return
-        self.root.update_idletasks()
-        x1, y1 = self.cv.winfo_rootx(), self.cv.winfo_rooty()
-        x2, y2 = x1 + self.cv.winfo_width(), y1 + self.cv.winfo_height()
-        ImageGrab.grab(bbox=(x1, y1, x2, y2)).save(p, "PNG")
-        self._tulis(f"Tersimpan PNG: {os.path.basename(p)}")
 
     def simpan_json(self):
         p = filedialog.asksaveasfilename(
